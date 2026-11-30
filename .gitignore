@@ -1,0 +1,29 @@
+# Compiled Java files and build outputs
+*.class
+*.jar
+*.war
+*.ear
+bin/
+build/
+out/
+target/
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+
+# VS Code & Eclipse JDT.LS (Java extension)
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# macOS
+.DS_Store
