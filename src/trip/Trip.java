@@ -22,30 +22,32 @@ public class Trip {
 
     public void assignDriver(Driver driver) {
         if (state != TripState.REQUESTED) {
-            throw new IllegalStateException("Cannot cancel trip in current state: " + state);
+            throw new IllegalStateException("Cannot assign driver to trip id: " + this.getId() + ". Current state: " + state);
         }
-        this.driver = driver;
+        if (driver == null) throw new IllegalStateException("Driver Can't be blank. Couldn't assign to trip with id: " + this.getId());
+        this.driver = driver; 
+        this.state = TripState.DRIVER_ASSIGNED;
     }
 
     public void startTrip() {
         if (state != TripState.DRIVER_ASSIGNED) {
-            throw new IllegalStateException("Cannot cancel trip in current state: " + state);
+            throw new IllegalStateException("Cannot start trip with id: " + this.getId() + ". Current state: " + state);
         }
         this.state = TripState.IN_PROGRESS;
     }
 
     public Double completeTrip (PricingCalculator pricingCalculator) {
         if (state != TripState.IN_PROGRESS) {
-            throw new IllegalStateException("Cannot cancel trip in current state: " + state);
+            throw new IllegalStateException("Cannot complete trip with id: " + this.getId() + ". Current state: " + state);
         }
-        this.state = TripState.COMPLETED;
         this.fair = pricingCalculator.calculateFair(this);
+        this.state = TripState.COMPLETED;
         return this.getFair();
     }   
 
     public void cancelTrip() {
         if(!EnumSet.of(TripState.REQUESTED, TripState.DRIVER_ASSIGNED).contains(state)) {
-            throw new IllegalStateException("Cannot cancel trip in current state: " + state);
+            throw new IllegalStateException("Cannot cancel trip with id: " + this.getId() + ". Current state: " + state);
         }
         this.state = TripState.CANCELLED;
     }
