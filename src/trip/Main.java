@@ -18,7 +18,7 @@ public class Main {
             tripService.startTrip(trip1.getId());
             System.out.println("State of trip1" + " is " + trip1.getState());
 
-            Double fair1 = tripService.completeTrip(trip1.getId());
+            double fair1 = tripService.completeTrip(trip1.getId());
             System.out.println("State of trip1" + " is " + trip1.getState());
             
             System.out.println("Fair for Trip1 is: " + fair1);
@@ -112,12 +112,38 @@ public class Main {
             surgeTripService.startTrip(trip_s.getId());
             System.out.println("State of trip_s" + " is " + trip_s.getState());
 
-            Double fair = surgeTripService.completeTrip(trip_s.getId());
+            double fare = surgeTripService.completeTrip(trip_s.getId());
             System.out.println("State of trip_s" + " is " + trip_s.getState());
             
-            System.out.println("Fair for trip_s is: " + fair);
+            System.out.println("Fair for trip_s is: " + fare);
         } catch (Exception e) {
             System.out.println("Something went wrong in trip_s" + e.getMessage());
+        }
+
+
+        System.out.println("=========================");
+
+        try {
+            Trip trip5 = tripService.requestTrip(new Rider("1", "R1"),
+                                                new Location("London"), 
+                                                new Location("Tokyo"));
+            System.out.println("State of trip5" + " is " + trip5.getState());
+
+            tripService.assignDriver(trip5.getId(), null);
+            System.out.println("State of trip5" + " is " + trip5.getState());
+
+            tripService.cancelTrip(trip5.getId());
+            System.out.println("State of trip5" + " is " + trip5.getState());
+
+            tripService.cancelTrip(trip5.getId());
+            System.out.println("State of trip5" + " is " + trip5.getState());
+
+        } catch (IllegalStateException es) {
+            System.out.println(es.getMessage());
+        } catch (IllegalArgumentException ea) {
+            System.out.println(ea.getMessage());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
 
     }

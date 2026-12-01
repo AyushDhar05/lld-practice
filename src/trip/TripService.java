@@ -1,12 +1,11 @@
 package trip;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 public class TripService {
-    private Map<String, Trip> allTrips; 
-    private PricingCalculator pricingCalculator;
+    private final Map<String, Trip> allTrips; 
+    private final PricingCalculator pricingCalculator;
 
     public TripService(PricingCalculator pricingCalculator) {
         this.allTrips = new HashMap<>();
@@ -22,35 +21,29 @@ public class TripService {
     }
 
     public void assignDriver(String tripId, Driver driver) {
-        if(!allTrips.containsKey(tripId)) {
-            throw new IllegalArgumentException("Trip with id doesn't exist: " + tripId);
-        }
-        Trip trip = allTrips.get(tripId);
+        Trip trip = this.getTripOrThrow(tripId);
         trip.assignDriver(driver);
     }
 
     public void startTrip(String tripId) {
-        if(!allTrips.containsKey(tripId)) {
-            throw new IllegalArgumentException("Trip with id doesn't exist: " + tripId);
-        }
-        Trip trip = allTrips.get(tripId);
+        Trip trip = this.getTripOrThrow(tripId);
         trip.startTrip();
     }
 
-    public Double completeTrip(String tripId) {
-        if(!allTrips.containsKey(tripId)) {
-            throw new IllegalArgumentException("Trip with id doesn't exist: " + tripId);
-        }
-        Trip trip = allTrips.get(tripId);
+    public double completeTrip(String tripId) {
+        Trip trip = this.getTripOrThrow(tripId);
         return trip.completeTrip(pricingCalculator);
     }
 
     public void cancelTrip(String tripId) {
-        if(!allTrips.containsKey(tripId)) {
-            throw new IllegalArgumentException("Trip with id doesn't exist: " + tripId);
-        }
-        Trip trip = allTrips.get(tripId);
+        Trip trip = this.getTripOrThrow(tripId);
         trip.cancelTrip();
+    }
+
+    public Trip getTripOrThrow(String tripId) {
+        Trip trip = allTrips.get(tripId);
+        if (trip == null) throw new IllegalArgumentException("No Trip with id: " +  tripId);
+        return trip;
     }
     
 }
