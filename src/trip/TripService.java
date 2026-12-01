@@ -40,7 +40,7 @@ public class TripService {
         trip.cancelTrip();
     }
 
-    public Trip getTripOrThrow(String tripId) {
+    private Trip getTripOrThrow(String tripId) {
         Trip trip = allTrips.get(tripId);
         if (trip == null) throw new IllegalArgumentException("No Trip with id: " +  tripId);
         return trip;

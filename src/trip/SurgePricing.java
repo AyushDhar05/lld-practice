@@ -3,7 +3,7 @@ package trip;
 public class SurgePricing implements PricingCalculator {
     private final double surge;
 
-    public SurgePricing(Double surge) {
+    public SurgePricing(double surge) {
         this.surge = surge;
     }
 

@@ -18,10 +18,10 @@ public class Main {
             tripService.startTrip(trip1.getId());
             System.out.println("State of trip1" + " is " + trip1.getState());
 
-            double fair1 = tripService.completeTrip(trip1.getId());
+            double fare1 = tripService.completeTrip(trip1.getId());
             System.out.println("State of trip1" + " is " + trip1.getState());
             
-            System.out.println("Fair for Trip1 is: " + fair1);
+            System.out.println("fare for Trip1 is: " + fare1);
         } catch (Exception e) {
             System.out.println("Something went wrong in trip1" + e.getMessage());
         }
@@ -115,7 +115,7 @@ public class Main {
             double fare = surgeTripService.completeTrip(trip_s.getId());
             System.out.println("State of trip_s" + " is " + trip_s.getState());
             
-            System.out.println("Fair for trip_s is: " + fare);
+            System.out.println("fare for trip_s is: " + fare);
         } catch (Exception e) {
             System.out.println("Something went wrong in trip_s" + e.getMessage());
         }
@@ -129,13 +129,10 @@ public class Main {
                                                 new Location("Tokyo"));
             System.out.println("State of trip5" + " is " + trip5.getState());
 
+            tripService.startTrip(trip5.getId());
+            System.out.println("State of trip5" + " is " + trip5.getState());
+
             tripService.assignDriver(trip5.getId(), null);
-            System.out.println("State of trip5" + " is " + trip5.getState());
-
-            tripService.cancelTrip(trip5.getId());
-            System.out.println("State of trip5" + " is " + trip5.getState());
-
-            tripService.cancelTrip(trip5.getId());
             System.out.println("State of trip5" + " is " + trip5.getState());
 
         } catch (IllegalStateException es) {
