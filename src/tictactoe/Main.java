@@ -23,11 +23,82 @@ public class Main {
     public static void main(String[] args) {
             Player Adam = new Player("Adam", Symbol.X);
             Player Eve = new Player("Eve", Symbol.O);
+            
             Game game = new Game(Adam, Eve);
+        
+        try { // winning along diagonal
+            info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+            game.makeMove(Eve, 1, 0); info(game);
+            game.makeMove(Adam, 1, 1); info(game);
+            game.makeMove(Eve, 2, 0); info(game);
+            game.makeMove(Adam, 2, 2); info(game);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
-            game.makeMove(Adam, 0, 0);
-            game.makeMove(Eve, 0, 1);
-            game.makeMove(Adam, 1, 0);
-            game.makeMove(Eve, 1, 1);
+        game.restart();
+
+        try { // draw
+            info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+            game.makeMove(Eve, 1, 1); info(game);
+            game.makeMove(Adam, 1, 0); info(game);
+            game.makeMove(Eve, 2, 0); info(game);
+            game.makeMove(Adam, 0, 2); info(game);
+            game.makeMove(Eve, 0, 1); info(game);
+            game.makeMove(Adam, 2, 1); info(game);
+            game.makeMove(Eve, 2, 2); info(game);
+            game.makeMove(Adam, 1, 2); info(game);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        game.restart();
+        try { // illegal: occupied
+            info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+            game.makeMove(Eve, 0, 0); info(game);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        game.restart();
+        try { // illegal: out of range
+            info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+            game.makeMove(Eve, 3, 0); info(game);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        game.restart();
+        try { // illegal: wrong player
+            info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        game.restart();
+        try { // illegal: move after game is over
+            info(game);
+            game.makeMove(Adam, 0, 0); info(game);
+            game.makeMove(Eve, 1, 0); info(game);
+            game.makeMove(Adam, 1, 1); info(game);
+            game.makeMove(Eve, 2, 0); info(game);
+            game.makeMove(Adam, 2, 2); info(game);
+            game.makeMove(Eve, 1, 2); info(game);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+
+    }
+
+    static void info(Game g) {
+        System.out.println("Game State: " + g.getState() + " & Current Player: " + g.getCurrentPlayer() + "!");
+        System.out.println("------");
     }
 }

@@ -1,7 +1,5 @@
 package tictactoe;
 
-import java.util.EnumSet;
-
 public class Game {
     private final Player playerX;
     private final Player playerO;
@@ -9,32 +7,20 @@ public class Game {
     private Player currentPlayer;
     private GameState state;
     private  Player winner;
-    private int turnCnt;
-    private boolean keepPlaying;
+    private int gameNumber;
     
     public Game(Player playerX, Player playerO) {
         this.playerX = playerX;
         this.playerO = playerO;
-        board = new Board();
-        turnCnt = 0;
-        currentPlayer = playerX;
-        keepPlaying = true;
-    }
-
-    public boolean isKeepPlaying() {
-        return keepPlaying;
+        gameNumber = 0;
+        this.restart();
     }
 
     void makeMove(Player player, int r, int c) {
         if (state != GameState.IN_PROGRESS) throw new IllegalStateException("Game is already over. Please restart");
-        Player playerTurn = turnCnt % 2 == 0 ? playerX: playerO;
-        if(playerTurn != player) throw new IllegalStateException("Wrong player making move.");
+        if(player != currentPlayer) throw new IllegalStateException("Wrong player making move.");
         
-        try {
-            board.place(r, c, player.symbol());
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        board.place(r, c, player.symbol());
         
         if (board.hasWon(player.symbol())) {
             state = GameState.WON;
@@ -42,7 +28,7 @@ public class Game {
         } else if (board.isFull()){
             state = GameState.DRAW;
         } else {
-            turnCnt++;
+            currentPlayer = (currentPlayer==playerX) ? playerO : playerX;
         }
     }
 
@@ -51,7 +37,9 @@ public class Game {
         currentPlayer = playerX;
         state = GameState.IN_PROGRESS;
         winner = null;
-        turnCnt = 0;
+        gameNumber++;
+        System.out.println("**********");
+        System.out.println("Starting Game Number: " + gameNumber);
     }
 
     public Player getCurrentPlayer() {
